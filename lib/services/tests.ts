@@ -292,6 +292,7 @@ export async function fillSlots(
   testId: string,
   { lock, mode }: { lock: number; mode: "empty" | "all" },
 ) {
+  requirePermission(ctx, "tests.write");
   return inTx(ctx, async (tx) => {
     const { revisions } = await getTest(tx, testId);
     const draft = revisions.find((r) => r.state === "draft");

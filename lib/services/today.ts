@@ -35,7 +35,7 @@ export async function getToday(ctx: Ctx) {
   if (can(ctx.role, "tests.write")) {
     for (const test of tests.filter((t) => t.state === "draft")) {
       tasks.push({
-        count: test.empty,
+        count: test.empty || 1,
         label:
           test.empty === 0
             ? "Paper ready to check"

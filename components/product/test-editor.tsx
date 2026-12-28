@@ -236,7 +236,7 @@ export function TestEditor({ orgName, batch, revision, slots, topics, problems }
                     type="button"
                     aria-label={`Select question ${s.position}`}
                     aria-pressed={s.id === selected}
-                    onClick={() => setSelected(s.id === selected ? null : s.id)}
+                    onClick={() => setSelected(s.id)}
                   />
                   {s.version ? (
                     <PaperQuestion

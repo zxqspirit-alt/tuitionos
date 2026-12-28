@@ -73,13 +73,13 @@ API: the P0 routes in playbook section 7, plus blueprint check, slot changes, cl
 | Approved content changes later        | Papers pin question version ids; approved rows are guarded and tested               |
 | Two people edit at once               | Row locks plus a version number; a stale save gets 409                              |
 | Missing marks read as zero            | Separate status; excluded from totals; blocks verification                          |
-| Answers leak into the question paper  | Separate renderers; PDF text is checked by a test                                   |
+| Answers leak into the question paper  | Separate renderers; a test proves the paper file does not depend on the answers     |
 | Data crosses institutes               | Two-institute tests at service and HTTP level                                       |
-| Maths content errors in the demo bank | Answers computed or checked by script; still needs an experienced teacher           |
+| Maths content errors in the demo bank | Every answer worked through again after writing; still needs an experienced teacher |
 | Embedded database opened twice        | Lock file with process id and a clear message                                       |
 
 ## Test cases
 
 - Unit: blueprint totals, contradictory counts, matching, duplicates, impossible selection, score bounds, half marks, missing and absent, topic sums, rich text parsing.
-- Integration: version pinning, approval guards, concurrent edits, role and tenant access, idempotency, PDF text.
+- Integration: version pinning, approval guards, concurrent edits, role and tenant access, repeated requests, no answers in the paper.
 - End to end: add question, review, 40-mark paper, PDFs, partial marks, incomplete warning, verify, worksheet; plus HTTP access checks, accessibility scan and three screen widths.

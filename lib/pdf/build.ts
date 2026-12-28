@@ -71,7 +71,11 @@ export async function worksheetDocument(ctx: Ctx, detail: WorksheetDetail): Prom
     organization: org.name,
     title: w.title,
     subtitle: `Class ${subject.grade} ${subject.name} (${batch.label})`,
-    facts: [`Practice worksheet`, `${questions.length} questions`, `${total} marks`],
+    facts: [
+      `Practice worksheet`,
+      `${questions.length} ${questions.length === 1 ? "question" : "questions"}`,
+      `${total} ${total === "1" ? "mark" : "marks"}`,
+    ],
     instructions: w.instructions,
     sections: [],
     questions: questions.map((q) => toPrint(q.version, q.position, null)),

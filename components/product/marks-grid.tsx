@@ -236,7 +236,7 @@ export function MarksGrid({
                     <button
                       type="button"
                       className="btn quiet nowrap"
-                      aria-label={`Mark ${r.code} absent for the whole test`}
+                      aria-label={`Mark absent for the whole test: ${r.code}`}
                       disabled={r.total.state === "absent"}
                       onClick={() =>
                         r.cells.forEach((c, column) => change(c.id, r.values[column]!, "AB"))

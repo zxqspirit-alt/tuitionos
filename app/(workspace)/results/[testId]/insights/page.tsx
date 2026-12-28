@@ -51,7 +51,7 @@ export default async function InsightsPage({
       {suggested.length > 0 && (
         <h2>{suggested.map((x) => x.name).join(" and ")} may need more practice</h2>
       )}
-      <div className="scroll">
+      <div className="scroll" tabIndex={0} role="region" aria-label="Topic results">
         <table style={{ minWidth: 760 }}>
           <thead>
             <tr>

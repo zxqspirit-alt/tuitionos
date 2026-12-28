@@ -92,9 +92,9 @@ export default async function TestsPage({ searchParams }: { searchParams: Search
                     </Link>
                     <div className="muted small">{x.durationMinutes} minutes</div>
                   </td>
-                  <td>{x.batch}</td>
-                  <td className="nowrap">{formatDate(x.testDate)}</td>
-                  <td>Revision {x.revision}</td>
+                  <td className="meta">{x.batch}</td>
+                  <td className="meta nowrap">{formatDate(x.testDate)}</td>
+                  <td className="meta">Revision {x.revision}</td>
                   <td>
                     <StateTag state={x.state} />
                     {x.empty > 0 && (

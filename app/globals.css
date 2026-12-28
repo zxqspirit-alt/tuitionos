@@ -346,6 +346,7 @@ img {
 
 /* Tables */
 .scroll {
+  position: relative;
   overflow-x: auto;
   max-width: 100%;
 }
@@ -529,7 +530,8 @@ dialog::backdrop {
   font: 400 17px/1.5 var(--serif);
 }
 .paper.a4 {
-  aspect-ratio: 210 / 297;
+  /* A4 shape at the full 760px width. Longer text makes the sheet taller. */
+  min-height: 1075px;
   display: flex;
   flex-direction: column;
 }
@@ -799,6 +801,14 @@ dialog::backdrop {
     padding-bottom: 60dvh;
   }
 }
+@media (min-width: 1181px) {
+  .slot-panel {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+  }
+}
 @media (max-width: 1080px) {
   .top {
     flex-wrap: wrap;
@@ -850,7 +860,7 @@ dialog::backdrop {
     padding: 28px 18px 24px;
   }
   .paper.a4 {
-    aspect-ratio: auto;
+    min-height: 0;
   }
   .q {
     grid-template-columns: 30px minmax(0, 1fr) 32px;
@@ -877,24 +887,32 @@ dialog::backdrop {
     display: none;
   }
   .cards tr {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr);
-    padding: 14px 0;
+    display: block;
+    position: relative;
+    padding: 14px 0 14px 58px;
     border-bottom: 1px solid var(--line);
   }
   .cards td {
-    border-bottom: 0;
-    padding: 0 0 4px 14px;
-    grid-column: 2;
-  }
-  .cards td.margin {
-    grid-column: 1;
-    grid-row: 1 / span 6;
-    padding: 0 10px 0 0;
-    width: auto;
+    display: block;
+    border: 0;
+    padding: 0 0 4px;
   }
   .cards td.margin + td {
-    padding-left: 14px;
+    padding-left: 0;
+  }
+  .cards td.meta {
+    display: inline;
+    color: var(--muted);
+  }
+  .cards td.meta + td.meta::before {
+    content: ", ";
+  }
+  .cards td.margin {
+    position: absolute;
+    inset: 14px auto 14px 0;
+    width: 44px;
+    padding: 0 10px 0 0;
+    border-right: 1px solid var(--line-strong);
   }
   .cards td:not(.margin):empty {
     display: none;

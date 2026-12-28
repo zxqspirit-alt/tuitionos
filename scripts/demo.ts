@@ -1,6 +1,7 @@
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
+import path from "node:path";
 import { closeDb, getDb } from "../lib/db/client";
 import { DEMO_LOGINS, DEMO_PASSWORD } from "../lib/demo/logins";
 import { isEmpty, seedDemo } from "../lib/demo/seed";
@@ -22,8 +23,20 @@ const run = (args: string[]) =>
     env: { ...process.env, NODE_ENV: "production", NEXT_TELEMETRY_DISABLED: "1" },
   });
 
-if (!fs.existsSync(".next/BUILD_ID") || process.argv.includes("--build")) {
-  console.log("Building the app. This happens on the first run only...");
+/** True when there is no build, or a source file changed after it. */
+function needsBuild(): boolean {
+  if (!fs.existsSync(".next/BUILD_ID")) return true;
+  const built = fs.statSync(".next/BUILD_ID").mtimeMs;
+  const sources = ["app", "components", "lib"].flatMap((dir) =>
+    fs.readdirSync(dir, { recursive: true, withFileTypes: true }),
+  );
+  const files = sources.filter((f) => f.isFile()).map((f) => path.join(f.parentPath, f.name));
+  return [...files, "next.config.ts", "package-lock.json"].some(
+    (file) => fs.statSync(file).mtimeMs > built,
+  );
+}
+if (needsBuild() || process.argv.includes("--build")) {
+  console.log("Building the app. This takes under a minute...");
   const code = await new Promise((resolve) => run(["build"]).on("exit", resolve));
   if (code !== 0) process.exit(1);
 }

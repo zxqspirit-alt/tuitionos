@@ -90,7 +90,7 @@ export function PaperQuestion({
             )}
             {q.type === "mcq" && (
               <div
-                className={`options ${q.options.some((o) => plainLength(o) > 16) ? "long" : ""}`}
+                className={`options ${q.options.some((o) => plainLength(o) > 13) ? "long" : ""}`}
               >
                 {q.options.map((o, i) => (
                   <span key={i}>

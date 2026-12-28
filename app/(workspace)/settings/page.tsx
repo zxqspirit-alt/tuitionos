@@ -62,7 +62,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Sea
       )}
       {activity && (
         <>
-          <div className="scroll">
+          <div className="scroll" tabIndex={0} role="region" aria-label="Activity log">
             <table>
               <thead>
                 <tr>

@@ -18,7 +18,7 @@ const MAX_BODY = 2_000_000;
 function assertSameOrigin(request: Request): void {
   if (request.method === "GET" || request.method === "HEAD") return;
   const origin = request.headers.get("origin");
-  if (!origin || new URL(origin).host !== request.headers.get("host")) {
+  if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host")) {
     throw new AppError("denied", "This request came from another site.");
   }
 }
@@ -31,7 +31,10 @@ function assertIds(params: Record<string, string>): void {
 
 /** Wraps an API handler with session, origin check, one response shape and a private-data-free log. */
 export function route(operation: string, handler: Handler) {
-  return async (request: Request, { params }: { params: Promise<Record<string, string>> }) => {
+  return async (
+    request: Request,
+    { params }: { params: Promise<Record<string, string> | undefined> },
+  ) => {
     const requestId = randomUUID();
     const started = Date.now();
     let status = 200;
@@ -40,7 +43,7 @@ export function route(operation: string, handler: Handler) {
       assertSameOrigin(request);
       const ctx = await apiContext(request.headers);
       tenant = createHash("sha256").update(ctx.orgId).digest("hex").slice(0, 8);
-      const ids = await params;
+      const ids = (await params) ?? {}; // Next.js sends no params to a fixed path
       assertIds(ids);
       const result = await handler({ ctx, request, params: ids });
       if (result instanceof Response) return result;

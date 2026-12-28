@@ -274,7 +274,14 @@ export async function exportAll(ctx: Ctx) {
   return {
     exportedAt: new Date().toISOString(),
     organization: org,
-    members: members.map(({ userId, name, role, active }) => ({ userId, name, role, active })),
+    members: members.map(({ id, userId, name, email, role, active }) => ({
+      id,
+      userId,
+      name,
+      email,
+      role,
+      active,
+    })),
     ...data,
   };
 }

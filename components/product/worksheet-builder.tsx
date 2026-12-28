@@ -143,7 +143,9 @@ export function WorksheetBuilder({
           </select>
         </Field>
         <div className="blueprint-section stack tight">
-          <div className="figure">{total} marks</div>
+          <div className="figure">
+            {total} {total === "1" ? "mark" : "marks"}
+          </div>
           <p className="muted" role="status">
             {chosen.length} {chosen.length === 1 ? "question" : "questions"} chosen
           </p>

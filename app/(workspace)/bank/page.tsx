@@ -136,9 +136,9 @@ export default async function BankPage({ searchParams }: { searchParams: SearchP
                       <Rich>{q.prompt}</Rich>
                     </Link>
                   </td>
-                  <td>{q.topic}</td>
-                  <td>{t.difficulty[q.difficulty]}</td>
-                  <td>{t.type[q.type]}</td>
+                  <td className="meta">{q.topic}</td>
+                  <td className="meta">{t.difficulty[q.difficulty]}</td>
+                  <td className="meta">{t.type[q.type]}</td>
                   <td>
                     {q.author}
                     <div className="small muted">{q.source}</div>
