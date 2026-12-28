@@ -17,6 +17,13 @@ npm install
 npm run demo
 ```
 
+**On Windows PowerShell**, you may see "running scripts is disabled on this system". Type `npm.cmd` in place of `npm`. You do not need to change any Windows setting:
+
+```
+npm.cmd install
+npm.cmd run demo
+```
+
 Open <http://localhost:3000>. The first start creates `.env` with a random secret, adds the demo data and builds the app, which takes about a minute. Press Ctrl+C to stop.
 
 | Login                    | Role                                                    |
