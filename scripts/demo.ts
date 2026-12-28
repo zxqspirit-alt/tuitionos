@@ -7,8 +7,24 @@ import { DEMO_LOGINS, DEMO_PASSWORD } from "../lib/demo/logins";
 import { isEmpty, seedDemo } from "../lib/demo/seed";
 import { env } from "../lib/env";
 import { prepareEnv } from "./env";
+import { freePort, isTuitionOS } from "./port";
 
 prepareEnv();
+const address = new URL(env.appUrl);
+if (address.hostname === "localhost") {
+  const wanted = Number(address.port || "3000");
+  address.port = String(await freePort(wanted));
+  if (Number(address.port) !== wanted) {
+    if (await isTuitionOS(env.appUrl)) {
+      console.log(`TuitionOS is already running. Open ${env.appUrl}`);
+      console.log("To restart it, press Ctrl+C in the window where it runs, then start it again.");
+      process.exit(0);
+    }
+    console.log(`Another program is using port ${wanted}, so TuitionOS will use ${address.port}.`);
+    // The app reads this value, so sign-in works at the new address too.
+    process.env.APP_URL = address.origin;
+  }
+}
 const db = await getDb();
 if (env.demoMode && (await isEmpty(db))) {
   console.log("Adding fictional demo data...");

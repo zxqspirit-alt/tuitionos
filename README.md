@@ -26,6 +26,8 @@ npm.cmd run demo
 
 Open <http://localhost:3000>. The first start creates `.env` with a random secret, adds the demo data and builds the app, which takes about a minute. Press Ctrl+C to stop.
 
+If another program uses port 3000, the demo picks the next free port and prints the address to open. If TuitionOS is already running, it says so instead of starting twice.
+
 | Login                    | Role                                                    |
 | ------------------------ | ------------------------------------------------------- |
 | `owner@maple.example`    | Owner: everything, including settings                   |

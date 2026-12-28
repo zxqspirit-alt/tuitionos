@@ -5,7 +5,7 @@ Run on 28 December 2026 on Linux with Node.js 22, Chrome and PostgreSQL 16. No t
 | Check                                    | Result                                                      |
 | ---------------------------------------- | ----------------------------------------------------------- |
 | Formatter, linter, type check            | Pass, no warnings                                           |
-| Unit tests                               | 19 of 19                                                    |
+| Unit tests                               | 20 of 20                                                    |
 | Workflow tests on the built-in database  | 14 of 14                                                    |
 | The same tests on a PostgreSQL 16 server | 14 of 14                                                    |
 | Browser tests                            | 24 of 24: 5 sign-ins, 8 access, 7 workflow, 4 screen checks |
